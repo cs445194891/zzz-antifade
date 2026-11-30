@@ -6,7 +6,7 @@ This block is mirrored to the public compatibility page. Keep it factual and fre
 
 - Platform: macOS on Apple Silicon (M-series) Macs, running the iOS game through PlayCover.
 - Game: Zenless Zone Zero, iOS client version 3.3.0.
-- Verified: in town scenes with several playable characters, the body and face no longer fade out at close camera angles; character, scene and combat rendering showed no visual regressions after the change.
+- Verified: in town scenes with several playable characters, the body and face no longer fade out at close camera angles; character, scene and combat rendering showed no visual regressions after applying the fix.
 - Not verified or not covered: NPC characters, all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.3.0.
 - Version dependency: the fix is tied to a specific client build. Game updates, shader hotfixes or asset changes invalidate it, and it must be rebuilt for the new version.
 - Scope of change: local visual presentation only. No game files, no artwork, no cheats, no competitive advantage. Single-player use only, and only where permitted by the game's terms of service.
