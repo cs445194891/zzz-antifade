@@ -1,4 +1,18 @@
 # macOS / PlayCover 镜头优化补丁（绝区零）
+<!-- PUBLIC-SCOPE:START -->
+## Public compatibility scope
+
+This block is mirrored to the public compatibility page. Keep it factual and free of implementation details.
+
+- Platform: macOS on Apple Silicon (M-series) Macs, running the iOS game through PlayCover.
+- Game: Zenless Zone Zero, iOS client version 3.3.0.
+- Verified: in town scenes with several playable characters, the body and face no longer fade out at close camera angles; character, scene and combat rendering showed no visual regressions after the change.
+- Not verified or not covered: NPC characters, all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.3.0.
+- Version dependency: the fix is tied to a specific client build. Game updates, shader hotfixes or asset changes invalidate it, and it must be rebuilt for the new version.
+- Scope of change: local visual presentation only. No game files, no artwork, no cheats, no competitive advantage. Single-player use only, and only where permitted by the game's terms of service.
+<!-- PUBLIC-SCOPE:END -->
+
+
 
 这是一个用于 macOS 环境下 PlayCover 运行版本《绝区零》的镜头表现优化补丁。原理是在运行时替换角色着色器，使角色贴近镜头时不再自动淡出或半透明。补丁只替换运行时加载的着色器库，不修改游戏资源文件、不修改清单、不写入账号数据，不包含自动安装脚本。使用者需要自行备份，并按说明手动放置文件。
 <img width="1249" height="923" alt="ScreenShot_2026-11-29_025450_106@2x" src="https://github.com/user-attachments/assets/975e6206-9498-439a-9e10-8de5b288fe22" />
