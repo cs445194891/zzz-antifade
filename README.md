@@ -1,6 +1,7 @@
 # macOS / PlayCover 镜头优化补丁（绝区零）
 <!-- PUBLIC-SCOPE:START -->
-## Public compatibility scope
+
+- Official site: [NoFade — https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/](https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/).## Public compatibility scope
 
 This block is mirrored to the public compatibility page. Keep it factual and free of implementation details.
 
