@@ -1,10 +1,10 @@
 # macOS / PlayCover 镜头优化补丁（绝区零）
 <!-- PUBLIC-SCOPE:START -->
-
-- Official site: [NoFade](https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/) — full compatibility scope and the free fix are on the official site.
 ## Public compatibility scope
 
 This block is mirrored to the public compatibility page. Keep it factual and free of implementation details.
+
+- Official site: [NoFade](https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/) — full compatibility scope and the free fix are on the official site.
 
 - Platform: macOS on Apple Silicon (M-series) Macs, running the iOS game through PlayCover.
 - Game: Zenless Zone Zero, iOS client version 3.3.0.
