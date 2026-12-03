@@ -9,9 +9,9 @@ This block is mirrored to the public compatibility page. Keep it factual and fre
 
 - Official site: [NoFade](https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/) — full compatibility scope and the free fix are on the official site.
 - Platform: macOS on Apple Silicon (M-series) Macs, running the iOS game through PlayCover.
-- Game: Zenless Zone Zero, iOS client version 3.4.0.
-- Verified: in town scenes with several playable characters, the body and face no longer fade out at close camera angles; character movement and fade-out behavior showed no visual regressions after applying the fix.
-- Not verified or not covered: NPC characters, all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.4.0.
+- Game: Zenless Zone Zero, iOS client version 3.4.0 (resource build 21018674).
+- Verified: in town scenes, playable characters — including Lindverne Sunbringer and Dracaene Sunbringer — no longer fade out at close camera angles; NPC characters and Bangboo observed in those scenes also remained fully opaque; character movement and fade-out behavior showed no visual regressions after applying the fix.
+- Not verified or not covered: objects and scenery (not part of the character no-fade scope), all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.4.0 / resource build 21018674.
 - Version dependency: the fix is tied to a specific client build. Game updates, shader hotfixes or asset changes invalidate it, and it must be rebuilt for the new version.
 - Scope of change: local visual presentation only. No game files, no artwork, no cheats, no competitive advantage. Single-player use only, and only where permitted by the game's terms of service.
 <!-- PUBLIC-SCOPE:END -->
@@ -29,25 +29,26 @@ This is a camera-presentation fix for the PlayCover build of Zenless Zone Zero o
 | Item | Details |
 | --- | --- |
 | Runtime | macOS + PlayCover (Apple Silicon / arm64) |
-| Game client | Zenless Zone Zero iOS `3.4.0` (build 5) |
+| Game client | Zenless Zone Zero iOS `3.4.0` (resource build `21018674`) |
 | Bundle ID | `com.HoYoverse.Nap` |
-| Current release | `v3.4.0-mac-playcover` |
+| Current release | `v3.4.0-21018674-r2-mac-playcover` |
 | Shader target | `air64-apple-ios14.0.0` |
 
-This patch is bound to the shader content hashes of the `3.4.0` client. **Any game update, shader hotfix, or asset change invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
+This patch is bound to the shader content hashes of the `3.4.0` client / resource build `21018674`. **Any game update, shader hotfix, or asset change invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
 
 ### Verified scope
 
 Verified working:
 
-- In town scenes, multiple playable characters (body and face) no longer fade out at close camera angles;
+- In town scenes, multiple playable characters (body and face) no longer fade out at close camera angles, including Lindverne Sunbringer and Dracaene Sunbringer;
+- NPC characters and Bangboo observed in town scenes also stayed fully opaque;
 - After injection, character movement, fade-out behavior, scene, and combat rendering showed no visual regressions.
 
 Not individually verified or not covered:
 
-- NPC characters: the patch targets playable-character shaders; NPC coverage has not been individually verified;
+- Objects and scenery: not part of the character no-fade scope;
 - All skill sequences, all boss encounters, all UI scenes;
-- Other client versions.
+- Other client versions or resource builds.
 
 If you only care about the verified scenarios above, follow this document as-is. For broader coverage of scenes or character types, the shader set must be re-verified for the corresponding version.
 
@@ -56,7 +57,7 @@ If you only care about the verified scenarios above, follow this document as-is.
 The release asset is a single ZIP file:
 
 ```text
-zzz-antifade-3.4.0-macos-playcover.zip
+zzz-antifade-3.4.0-21018674-r2-macos-playcover.zip
 ```
 
 Extracted layout:
@@ -64,13 +65,13 @@ Extracted layout:
 ```text
 UserPlugins/
   metal_probe_v10.dylib        # runtime injection module
-  patch_<hash>.metallib        # 789 shader replacement libraries, same level as the dylib
+  patch_<hash>.metallib        # 1575 shader replacement libraries, same level as the dylib
 ```
 
 | File | Count | Purpose |
 | --- | ---: | --- |
 | `metal_probe_v10.dylib` | 1 | PlayCover injection module, replaces shader libraries by hash |
-| `patch_*.metallib` | 789 | Modified shader libraries that prevent the character fade-out |
+| `patch_*.metallib` | 1575 | Modified shader libraries that prevent the character fade-out |
 
 > The injection module only reads `patch_*.metallib` files in its own directory, not from subdirectories. All patch libraries must be placed at the same level as `metal_probe_v10.dylib`.
 
@@ -93,7 +94,7 @@ PlayTools plugin directory:
 1. Fully quit the Zenless Zone Zero client and PlayCover (make sure the game process is not running).
 2. Download the patch ZIP and extract it to get the `UserPlugins/` directory.
 3. Back up any existing files with the same names in both target directories (especially `metal_probe_v10.dylib` and any `patch_*.metallib`).
-4. Copy **all files** from the extracted `UserPlugins/` directory (`metal_probe_v10.dylib` and all 789 `patch_*.metallib`) into the **app plugin directory**:
+4. Copy **all files** from the extracted `UserPlugins/` directory (`metal_probe_v10.dylib` and all 1575 `patch_*.metallib`) into the **app plugin directory**:
    `.../com.HoYoverse.Nap.app/Frameworks/UserPlugins/`
    > Patch libraries must be at the same level as the dylib — do not put them in a subdirectory, or the injection module will not find them.
 5. Also copy `metal_probe_v10.dylib` on its own into the **PlayTools plugin directory**:
@@ -102,7 +103,7 @@ PlayTools plugin directory:
 6. Once the files are in place, launch the game by **clicking its icon in the PlayCover GUI** (do not run the game binary from the command line — that triggers sandbox validation and causes a crash on startup).
 7. Enter the game and move a character close to the camera in a town scene to confirm the fade-out is gone.
 
-If your directory structure does not match the paths above, or your client is not `3.4.0`, stop here.
+If your directory structure does not match the paths above, or your client is not `3.4.0` / resource build `21018674`, stop here.
 
 ### Uninstall
 
@@ -118,7 +119,7 @@ The patch does not modify game binary files — removing the above files returns
 SHA-256 of the current release asset:
 
 ```text
-c3acd96a6fd3fabf4a92684e65f89035bfe18ce8715f27d5c609a06f333a4495
+f499e5b0912320b5253ab2eae194e501efac75ac050b90ef8b7de16a909c6084
 ```
 
 Verify the ZIP before placing the files.
@@ -146,25 +147,26 @@ Verify the ZIP before placing the files.
 | 项目 | 说明 |
 | --- | --- |
 | 运行环境 | macOS + PlayCover（Apple Silicon / arm64） |
-| 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0` |
+| 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0`（资源版本 `21018674`） |
 | Bundle ID | `com.HoYoverse.Nap` |
-| 当前发布版本 | `v3.4.0-mac-playcover` |
+| 当前发布版本 | `v3.4.0-21018674-r2-mac-playcover` |
 | 运行时着色器目标 | `air64-apple-ios14.0.0` |
 
-本补丁绑定 `3.4.0` 客户端的着色器内容哈希。**游戏一旦升版、热更新着色器或资源版本变化，全部哈希失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
+本补丁绑定 `3.4.0` 客户端（资源版本 `21018674`）的着色器内容哈希。**游戏一旦升版、热更新着色器或资源版本变化，全部哈希失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
 
 ### 已验证范围
 
 已实测生效：
 
-- 城镇场景中多个可玩角色（身体与面部）贴近镜头不再虚化；
+- 城镇场景中多个可玩角色（身体与面部）贴近镜头不再虚化，包含林德薇恩与德蕾琪娜；
+- 城镇场景中所见到的 NPC 与邦布同样不再虚化；
 - 注入后角色跑动、淡出、场景与战斗表现无异常穿帮。
 
 未逐一验证或未覆盖：
 
-- NPC 角色：补丁主要针对可玩角色的着色器，NPC 覆盖未逐一验证；
+- 物体与景观：不属于角色不虚化的适配范围；
 - 全部技能演出、全部首领演出、全部界面场景；
-- 其他客户端版本。
+- 其他客户端版本或资源版本。
 
 如只关注上述已验证场景，可按本说明使用；如需覆盖更多场景或角色类型，需要按对应版本重新核对着色器集合。
 
@@ -173,7 +175,7 @@ Verify the ZIP before placing the files.
 Release 相关资产为一个 ZIP 文件：
 
 ```text
-zzz-antifade-3.4.0-macos-playcover.zip
+zzz-antifade-3.4.0-21018674-r2-macos-playcover.zip
 ```
 
 解压后的目录结构：
@@ -181,13 +183,13 @@ zzz-antifade-3.4.0-macos-playcover.zip
 ```text
 UserPlugins/
   metal_probe_v10.dylib        # 运行时注入模块
-  patch_<hash>.metallib        # 789 个着色器替换库，与 dylib 同级
+  patch_<hash>.metallib        # 1575 个着色器替换库，与 dylib 同级
 ```
 
 | 文件 | 数量 | 用途 |
 | --- | ---: | --- |
 | `metal_probe_v10.dylib` | 1 | PlayCover 加载的注入模块，按哈希替换着色器库 |
-| `patch_*.metallib` | 789 | 修改后的着色器库，使角色不淡出 |
+| `patch_*.metallib` | 1575 | 修改后的着色器库，使角色不淡出 |
 
 > 注入模块只读取自身所在目录内的 `patch_*.metallib`，不读取子目录。因此全部补丁库必须与 `metal_probe_v10.dylib` 放在同一层级。
 
@@ -210,7 +212,7 @@ PlayTools 插件目录：
 1. 完整退出《绝区零》客户端与 PlayCover（确保游戏进程不在运行）。
 2. 下载补丁 ZIP 并解压，得到 `UserPlugins/` 目录。
 3. 备份两个目标目录中已存在的同名文件（尤其 `metal_probe_v10.dylib` 与任何 `patch_*.metallib`）。
-4. 将解压得到的 `UserPlugins/` 目录内**全部文件**（`metal_probe_v10.dylib` 与 789 个 `patch_*.metallib`），一并复制到**应用插件目录**：
+4. 将解压得到的 `UserPlugins/` 目录内**全部文件**（`metal_probe_v10.dylib` 与 1575 个 `patch_*.metallib`），一并复制到**应用插件目录**：
    `.../com.HoYoverse.Nap.app/Frameworks/UserPlugins/`
    > 补丁库必须与 dylib 同级，不要放入子目录，否则注入模块读取不到。
 5. 另将 `metal_probe_v10.dylib` 单独复制一份到 **PlayTools 插件目录**：
@@ -219,7 +221,7 @@ PlayTools 插件目录：
 6. 确认文件已放置到位后，通过 **PlayCover 图形界面点击游戏图标启动**（不要用命令行直接运行游戏二进制，否则会触发沙箱校验导致闪退）。
 7. 进入游戏，在城镇场景中让角色贴近镜头，确认淡出效果已消除。
 
-如果目标目录结构与上述路径不一致，或客户端版本不是 `3.4.0`，请停止操作。
+如果目标目录结构与上述路径不一致，或客户端版本不是 `3.4.0`、资源版本不是 `21018674`，请停止操作。
 
 ### 还原方式
 
@@ -235,7 +237,7 @@ PlayTools 插件目录：
 当前 Release 资产的 SHA-256：
 
 ```text
-c3acd96a6fd3fabf4a92684e65f89035bfe18ce8715f27d5c609a06f333a4495
+f499e5b0912320b5253ab2eae194e501efac75ac050b90ef8b7de16a909c6084
 ```
 
 下载后建议先校验 ZIP 完整性，再进行放置。
