@@ -31,10 +31,10 @@ This is a camera-presentation fix for the PlayCover build of Zenless Zone Zero o
 | Runtime | macOS + PlayCover (Apple Silicon / arm64) |
 | Game client | Zenless Zone Zero iOS `3.4.0` (built against resource build `21018674`, re-verified on `21075048`) |
 | Bundle ID | `com.HoYoverse.Nap` |
-| Current release | `v3.4.0-21018674-r2-mac-playcover` |
+| Current release | `v3.4.0-21075048-r1-mac-playcover` |
 | Shader target | `air64-apple-ios14.0.0` |
 
-This patch is bound to the shader content hashes of the `3.4.0` client, first built against resource build `21018674`. A subsequent resource hotfix moved the client to resource build `21075048` without changing the relevant shader hashes; the patch was re-tested and remains effective there. **A future update that changes shader content invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
+This patch is bound to the shader content hashes of the `3.4.0` client, first built against resource build `21018674`. A subsequent resource hotfix moved the client to resource build `21075048` without changing the relevant shader hashes; the patch was re-tested and remains effective there. This `r1` release for resource build `21075048` reuses the identical asset bytes (same SHA-256) — only the version label changed. **A future update that changes shader content invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
 
 ### Verified scope
 
@@ -57,7 +57,7 @@ If you only care about the verified scenarios above, follow this document as-is.
 The release asset is a single ZIP file:
 
 ```text
-zzz-antifade-3.4.0-21018674-r2-macos-playcover.zip
+zzz-antifade-3.4.0-21075048-r1-macos-playcover.zip
 ```
 
 Extracted layout:
@@ -149,10 +149,10 @@ Verify the ZIP before placing the files.
 | 运行环境 | macOS + PlayCover（Apple Silicon / arm64） |
 | 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0`（制作时资源版本 `21018674`，已在 `21075048` 复测生效） |
 | Bundle ID | `com.HoYoverse.Nap` |
-| 当前发布版本 | `v3.4.0-21018674-r2-mac-playcover` |
+| 当前发布版本 | `v3.4.0-21075048-r1-mac-playcover` |
 | 运行时着色器目标 | `air64-apple-ios14.0.0` |
 
-本补丁绑定 `3.4.0` 客户端的着色器内容哈希，制作时资源版本为 `21018674`。后续资源热更将客户端推进到资源版本 `21075048`，相关着色器哈希未发生变化，补丁已在该版本复测仍然生效。**若后续更新改变了着色器内容，全部哈希即失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
+本补丁绑定 `3.4.0` 客户端的着色器内容哈希，制作时资源版本为 `21018674`。后续资源热更将客户端推进到资源版本 `21075048`，相关着色器哈希未发生变化，补丁已在该版本复测仍然生效。面向 `21075048` 的 `r1` 版本沿用完全相同的资产字节（SHA-256 不变），仅版本号变更。**若后续更新改变了着色器内容，全部哈希即失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
 
 ### 已验证范围
 
@@ -175,7 +175,7 @@ Verify the ZIP before placing the files.
 Release 相关资产为一个 ZIP 文件：
 
 ```text
-zzz-antifade-3.4.0-21018674-r2-macos-playcover.zip
+zzz-antifade-3.4.0-21075048-r1-macos-playcover.zip
 ```
 
 解压后的目录结构：
