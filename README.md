@@ -9,10 +9,10 @@ This block is mirrored to the public compatibility page. Keep it factual and fre
 
 - Official site: [NoFade](https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/) — full compatibility scope and the free fix are on the official site.
 - Platform: macOS on Apple Silicon (M-series) Macs, running the iOS game through PlayCover.
-- Game: Zenless Zone Zero, iOS client version 3.4.0 (resource build 21018674).
+- Game: Zenless Zone Zero, iOS client version 3.4.0 (built against resource build 21018674; re-verified on resource build 21075048).
 - Verified: in town scenes, playable characters — including Lindverne Sunbringer and Dracaene Sunbringer — no longer fade out at close camera angles; NPC characters and Bangboo observed in those scenes also remained fully opaque; character movement and fade-out behavior showed no visual regressions after applying the fix.
-- Not verified or not covered: objects and scenery (not part of the character no-fade scope), all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.4.0 / resource build 21018674.
-- Version dependency: the fix is tied to a specific client build. Game updates, shader hotfixes or asset changes invalidate it, and it must be rebuilt for the new version.
+- Not verified or not covered: objects and scenery (not part of the character no-fade scope), all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.4.0.
+- Version dependency: the fix is tied to specific shader content hashes, not to the resource build number itself. It was built against resource build 21018674 and re-verified on resource build 21075048, where the relevant shader hashes were unchanged. Updates that change shader content invalidate it and require a rebuild.
 - Scope of change: local visual presentation only. No game files, no artwork, no cheats, no competitive advantage. Single-player use only, and only where permitted by the game's terms of service.
 <!-- PUBLIC-SCOPE:END -->
 
@@ -29,12 +29,12 @@ This is a camera-presentation fix for the PlayCover build of Zenless Zone Zero o
 | Item | Details |
 | --- | --- |
 | Runtime | macOS + PlayCover (Apple Silicon / arm64) |
-| Game client | Zenless Zone Zero iOS `3.4.0` (resource build `21018674`) |
+| Game client | Zenless Zone Zero iOS `3.4.0` (built against resource build `21018674`, re-verified on `21075048`) |
 | Bundle ID | `com.HoYoverse.Nap` |
 | Current release | `v3.4.0-21018674-r2-mac-playcover` |
 | Shader target | `air64-apple-ios14.0.0` |
 
-This patch is bound to the shader content hashes of the `3.4.0` client / resource build `21018674`. **Any game update, shader hotfix, or asset change invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
+This patch is bound to the shader content hashes of the `3.4.0` client, first built against resource build `21018674`. A subsequent resource hotfix moved the client to resource build `21075048` without changing the relevant shader hashes; the patch was re-tested and remains effective there. **A future update that changes shader content invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
 
 ### Verified scope
 
@@ -103,7 +103,7 @@ PlayTools plugin directory:
 6. Once the files are in place, launch the game by **clicking its icon in the PlayCover GUI** (do not run the game binary from the command line — that triggers sandbox validation and causes a crash on startup).
 7. Enter the game and move a character close to the camera in a town scene to confirm the fade-out is gone.
 
-If your directory structure does not match the paths above, or your client is not `3.4.0` / resource build `21018674`, stop here.
+If your directory structure does not match the paths above, or your client is not `3.4.0`, stop here.
 
 ### Uninstall
 
@@ -126,7 +126,7 @@ Verify the ZIP before placing the files.
 
 ### Notes
 
-- This patch only applies to the version combination described above. Later client updates, resource hotfixes, or shader changes will invalidate it and require a rebuild for the new version.
+- This patch only applies to the version combination described above. Client upgrades or hotfixes that change shader content invalidate it and require a rebuild for the new version.
 - If the game triggers a resource re-download or update, shader content may change and break the patch. Remove the patch first, then check whether a new version is needed.
 - If you encounter rendering glitches, crashes, or character display issues, remove the patch first to confirm whether the patch is the cause.
 - User directories are written with a `<username>` placeholder — no specific account or machine name is included. No auto-execution script is provided, and the game binary is never modified.
@@ -147,12 +147,12 @@ Verify the ZIP before placing the files.
 | 项目 | 说明 |
 | --- | --- |
 | 运行环境 | macOS + PlayCover（Apple Silicon / arm64） |
-| 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0`（资源版本 `21018674`） |
+| 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0`（制作时资源版本 `21018674`，已在 `21075048` 复测生效） |
 | Bundle ID | `com.HoYoverse.Nap` |
 | 当前发布版本 | `v3.4.0-21018674-r2-mac-playcover` |
 | 运行时着色器目标 | `air64-apple-ios14.0.0` |
 
-本补丁绑定 `3.4.0` 客户端（资源版本 `21018674`）的着色器内容哈希。**游戏一旦升版、热更新着色器或资源版本变化，全部哈希失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
+本补丁绑定 `3.4.0` 客户端的着色器内容哈希，制作时资源版本为 `21018674`。后续资源热更将客户端推进到资源版本 `21075048`，相关着色器哈希未发生变化，补丁已在该版本复测仍然生效。**若后续更新改变了着色器内容，全部哈希即失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
 
 ### 已验证范围
 
@@ -221,7 +221,7 @@ PlayTools 插件目录：
 6. 确认文件已放置到位后，通过 **PlayCover 图形界面点击游戏图标启动**（不要用命令行直接运行游戏二进制，否则会触发沙箱校验导致闪退）。
 7. 进入游戏，在城镇场景中让角色贴近镜头，确认淡出效果已消除。
 
-如果目标目录结构与上述路径不一致，或客户端版本不是 `3.4.0`、资源版本不是 `21018674`，请停止操作。
+如果目标目录结构与上述路径不一致，或客户端版本不是 `3.4.0`，请停止操作。
 
 ### 还原方式
 
@@ -244,7 +244,7 @@ f499e5b0912320b5253ab2eae194e501efac75ac050b90ef8b7de16a909c6084
 
 ### 注意事项
 
-- 本补丁仅适用于上述版本组合；后续客户端升版、资源热更或着色器变化都会导致补丁失效，需按新版本重新制作。
+- 本补丁仅适用于上述版本组合；客户端升版或改变着色器内容的热更会导致补丁失效，需按新版本重新制作。
 - 游戏若触发资源重新下载或更新，可能改变着色器内容，使补丁失效；此时请先按还原方式移除补丁，再确认是否需要新版本。
 - 使用过程中若出现渲染异常、闪退或角色显示问题，请先按还原方式移除补丁，确认是否为补丁导致。
 - 本文路径中的用户目录以 `<用户名>` 占位，不包含具体账号名或机器名；不提供自动执行脚本，也不引导修改游戏本体。
