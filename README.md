@@ -9,10 +9,10 @@ This block is mirrored to the public compatibility page. Keep it factual and fre
 
 - Official site: [NoFade](https://nocharacterfade.top/zenless-zone-zero-character-fade-mac/) — full compatibility scope and the free fix are on the official site.
 - Platform: macOS on Apple Silicon (M-series) Macs, running the iOS game through PlayCover.
-- Game: Zenless Zone Zero, iOS client version 3.4.0 (built against resource build 21018674; re-verified on resource build 21075048).
+- Game: Zenless Zone Zero, iOS client version 3.4.0 (built against resource build 21018674; re-verified on resource build 21131851).
 - Verified: in town scenes, playable characters — including Lindverne Sunbringer and Dracaene Sunbringer — no longer fade out at close camera angles; NPC characters and Bangboo observed in those scenes also remained fully opaque; character movement and fade-out behavior showed no visual regressions after applying the fix.
 - Not verified or not covered: objects and scenery (not part of the character no-fade scope), all skill sequences, all boss encounters, all UI scenes, and client versions other than 3.4.0.
-- Version dependency: the fix is tied to specific shader content hashes, not to the resource build number itself. It was built against resource build 21018674 and re-verified on resource build 21075048, where the relevant shader hashes were unchanged. Updates that change shader content invalidate it and require a rebuild.
+- Version dependency: the fix is tied to specific shader content hashes, not to the resource build number itself. It was built against resource build 21018674 and re-verified on resource build 21131851, where the relevant shader hashes were unchanged. Updates that change shader content invalidate it and require a rebuild.
 - Scope of change: local visual presentation only. No game files, no artwork, no cheats, no competitive advantage. Single-player use only, and only where permitted by the game's terms of service.
 <!-- PUBLIC-SCOPE:END -->
 
@@ -29,12 +29,12 @@ This is a camera-presentation fix for the PlayCover build of Zenless Zone Zero o
 | Item | Details |
 | --- | --- |
 | Runtime | macOS + PlayCover (Apple Silicon / arm64) |
-| Game client | Zenless Zone Zero iOS `3.4.0` (built against resource build `21018674`, re-verified on `21075048`) |
+| Game client | Zenless Zone Zero iOS `3.4.0` (built against resource build `21018674`, re-verified on `21131851`) |
 | Bundle ID | `com.HoYoverse.Nap` |
-| Current release | `v3.4.0-21075048-r1-mac-playcover` |
+| Current release | `v3.4.0-21131851-r1-mac-playcover` |
 | Shader target | `air64-apple-ios14.0.0` |
 
-This patch is bound to the shader content hashes of the `3.4.0` client, first built against resource build `21018674`. A subsequent resource hotfix moved the client to resource build `21075048` without changing the relevant shader hashes; the patch was re-tested and remains effective there. This `r1` release for resource build `21075048` reuses the identical asset bytes (same SHA-256) — only the version label changed. **A future update that changes shader content invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
+This patch is bound to the shader content hashes of the `3.4.0` client, first built against resource build `21018674`. A subsequent resource hotfix moved the client to resource build `21131851` without changing the relevant shader hashes; the patch was re-tested and remains effective there. This `r1` release for resource build `21131851` reuses the identical patch and injector assets; only the version label and the README text changed, so the downloadable ZIP has a different SHA-256 (see the official site manifest). **A future update that changes shader content invalidates every hash — the patch will stop working and must be rebuilt for the new version.** Do not mix files from different versions or different server clients.
 
 ### Verified scope
 
@@ -57,7 +57,7 @@ If you only care about the verified scenarios above, follow this document as-is.
 The release asset is a single ZIP file:
 
 ```text
-zzz-antifade-3.4.0-21075048-r1-macos-playcover.zip
+zzz-antifade-3.4.0-21131851-r1-macos-playcover.zip
 ```
 
 Extracted layout:
@@ -116,10 +116,10 @@ The patch does not modify game binary files — removing the above files returns
 
 ### Integrity check
 
-SHA-256 of the current release asset:
+SHA-256 of the downloadable ZIP (also listed in the official site manifest):
 
 ```text
-f499e5b0912320b5253ab2eae194e501efac75ac050b90ef8b7de16a909c6084
+9903428cc8a1922061ed6ac2fae0d7008743286ac7ac15bbc3d61912d55a5c02
 ```
 
 Verify the ZIP before placing the files.
@@ -147,12 +147,12 @@ Verify the ZIP before placing the files.
 | 项目 | 说明 |
 | --- | --- |
 | 运行环境 | macOS + PlayCover（Apple Silicon / arm64） |
-| 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0`（制作时资源版本 `21018674`，已在 `21075048` 复测生效） |
+| 游戏客户端 | 《绝区零》iOS 客户端 `3.4.0`（制作时资源版本 `21018674`，已在 `21131851` 复测生效） |
 | Bundle ID | `com.HoYoverse.Nap` |
-| 当前发布版本 | `v3.4.0-21075048-r1-mac-playcover` |
+| 当前发布版本 | `v3.4.0-21131851-r1-mac-playcover` |
 | 运行时着色器目标 | `air64-apple-ios14.0.0` |
 
-本补丁绑定 `3.4.0` 客户端的着色器内容哈希，制作时资源版本为 `21018674`。后续资源热更将客户端推进到资源版本 `21075048`，相关着色器哈希未发生变化，补丁已在该版本复测仍然生效。面向 `21075048` 的 `r1` 版本沿用完全相同的资产字节（SHA-256 不变），仅版本号变更。**若后续更新改变了着色器内容，全部哈希即失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
+本补丁绑定 `3.4.0` 客户端的着色器内容哈希，制作时资源版本为 `21018674`。后续资源热更将客户端推进到资源版本 `21131851`，相关着色器哈希未发生变化，补丁已在该版本复测仍然生效。面向 `21131851` 的 `r1` 版本沿用完全相同的补丁与注入器资产，仅版本号与 README 文案变更，因此 ZIP 的 SHA-256 不同（以官网 manifest 为准）。**若后续更新改变了着色器内容，全部哈希即失效，补丁将不再生效，必须按新版本重新制作。**不同版本、不同服务器客户端请勿混用。
 
 ### 已验证范围
 
@@ -175,7 +175,7 @@ Verify the ZIP before placing the files.
 Release 相关资产为一个 ZIP 文件：
 
 ```text
-zzz-antifade-3.4.0-21075048-r1-macos-playcover.zip
+zzz-antifade-3.4.0-21131851-r1-macos-playcover.zip
 ```
 
 解压后的目录结构：
@@ -234,10 +234,10 @@ PlayTools 插件目录：
 
 ### 完整性校验
 
-当前 Release 资产的 SHA-256：
+可下载 ZIP 的 SHA-256（官网 manifest 亦列出）：
 
 ```text
-f499e5b0912320b5253ab2eae194e501efac75ac050b90ef8b7de16a909c6084
+9903428cc8a1922061ed6ac2fae0d7008743286ac7ac15bbc3d61912d55a5c02
 ```
 
 下载后建议先校验 ZIP 完整性，再进行放置。
